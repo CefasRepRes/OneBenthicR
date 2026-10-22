@@ -1,0 +1,52 @@
+Package: onebenthicr
+Type: Package
+Title: Programmatic Access to the Cefas OneBenthic Database
+Version: 0.1.0
+Authors@R: c(
+    person("Keith", "Cooper", email = "keith.cooper@cefas.gov.uk", role = c("aut", "cre"))
+    )
+Description: Provides an idiomatic R interface to the OneBenthicAPI suite
+    hosted on Posit Connect and documented on the OneBenthic Portal
+    (<https://rconnect.cefas.co.uk/onebenthic_portal/>). OneBenthic is a
+    cloud-based, integrated database of benthic macrofaunal abundance,
+    biomass, sediment particle size, biological traits and derived spatial
+    products, drawn from government, industry and academic monitoring
+    programmes across UK and adjacent seas. Functions wrap each documented
+    OneBenthicAPI endpoint, with parameter names, requiredness, and URL
+    structure confirmed against the live Swagger documentation for all 10
+    endpoints (community/macrofaunal data, taxon occurrence, sediment
+    particle size, Marine Conservation Zone data, Faunal Cluster ID and
+    M-test tool data, UK priority non-native taxa, biological traits,
+    spatial layers, and marine aggregate impact zones). Handles the
+    several distinct URL conventions used across endpoints
+    (with_filters/no_filters pairs, single bare paths, fixed no-parameter
+    paths, and named multi-route services), repeated/array query
+    parameters, timeouts, and parsing of JSON, CSV, spatial (GeoJSON) and
+    raster (GeoTIFF) responses into standard R objects. Chunked
+    bulk-retrieval helpers are provided for endpoints where an unfiltered
+    pull can exceed upstream gateway timeouts.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends: R (>= 4.1)
+Imports:
+    httr2 (>= 1.0.0),
+    jsonlite,
+    tibble,
+    cli,
+    utils
+Suggests:
+    sf,
+    terra,
+    dplyr,
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    httptest2
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://github.com/CefasRepRes/onebenthicr, https://rconnect.cefas.co.uk/onebenthic_portal/
+BugReports: https://github.com/CefasRepRes/onebenthicr/issues

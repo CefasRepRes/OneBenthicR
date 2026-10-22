@@ -1,0 +1,184 @@
+---
+title: "Getting started with onebenthicr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with onebenthicr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+## Overview
+
+`onebenthicr` wraps the OneBenthicAPI endpoints published on the
+[OneBenthic Portal](https://rconnect.cefas.co.uk/onebenthic_portal/) API
+tab. Each endpoint's URL structure and parameters have been verified
+against its live Swagger documentation, revealing **four distinct
+conventions** in use across the suite - see `?onebenthicr` for the full
+breakdown. This vignette walks through each endpoint in API order.
+
+```{r setup}
+library(onebenthicr)
+library(dplyr)
+```
+
+## Discovering endpoints
+
+```{r}
+ob_list_apis()
+```
+
+Each row shows the wrapper function(s), a `status` column, and a link to
+the live Swagger docs (`ob_docs_url(n)`).
+
+## API-1: Community data (has an unfiltered mode)
+
+```{r}
+comm <- ob_community_data(year = 2000:2005, sieve_size = 1)
+```
+
+Omitting `year`/`sieve_size` routes to `API-1_no_filters` - fine for small
+pulls, but for a large range this is confirmed to trigger an **HTTP 504
+Gateway Time-out** from the Azure Application Gateway in front of Posit
+Connect (an upstream limit no client-side `timeout` can fix). Use the
+chunked bulk function instead:
+
+```{r}
+comm_all <- ob_community_data_bulk()                        # 1969-present, chunked by 5 years
+comm_recent <- ob_community_data_bulk(years = 2015:2025, chunk_size = 3)
+```
+
+## API-2: Taxon data (filter by AphiaID, required)
+
+```{r}
+# 130867 = Sabellaria spinulosa (WoRMS AphiaID)
+taxon <- ob_taxon_data(in_valid_aphiaid = 130867)
+
+# equivalent, using the friendly argument name
+taxon <- ob_taxon_data(aphia_id = 130867)
+```
+
+## API-3: Sediment data (`year` required, no unfiltered mode)
+
+```{r}
+sed <- ob_sediment_data(year = 2000:2005)
+
+sed_summary <- sed |>
+  group_by(sample_code) |>
+  summarise(
+    mud    = sum(percentage[sieve_mm < 0.063], na.rm = TRUE),
+    sand   = sum(percentage[sieve_mm >= 0.063 & sieve_mm < 2], na.rm = TRUE),
+    gravel = sum(percentage[sieve_mm >= 2], na.rm = TRUE)
+  )
+
+# For a large range, chunk to stay clear of the same class of gateway timeout:
+sed_all <- ob_sediment_data_bulk()
+```
+
+## API-4: MCZ macrofaunal data (`year` required)
+
+```{r}
+mcz <- ob_mcz_data(in_year = 2014:2019)
+
+# equivalent, using the friendly argument name
+mcz <- ob_mcz_data(year = 2014:2019)
+```
+
+There is no MCZ-name filter on this endpoint - subset client-side after
+retrieving the years you need.
+
+## API-5 and API-6: two different survey-name filters
+
+These look similar but use genuinely different parameters:
+
+```{r}
+# API-5: in_Survey_name, array-capable
+fc <- ob_faunalclusterid_data(
+  survey_name = c("POSEIDON Lot 1 North Sea", "Farnes East MCZ 2014")
+)
+
+# API-6: in_surveyname, single value only
+mt <- ob_mtest_data(
+  survey_name = "South Coast Regional Seabed Monitoring Programme 2022"
+)
+
+# For several surveys via API-6, call once per survey and combine:
+surveys <- c("South Coast Regional Seabed Monitoring Programme 2022",
+             "<another survey name>")
+do.call(rbind, lapply(surveys, function(s) ob_mtest_data(survey_name = s)))
+```
+
+## API-7: Non-native taxa
+
+```{r}
+ob_nonnative_taxa()               # unfiltered
+ob_nonnative_taxa(year = 2001)    # optional in_year filter
+```
+
+## API-8: Traits data (zero parameters)
+
+```{r}
+traits <- ob_traits_data()   # always the full table - no server-side filter exists
+dplyr::filter(traits, validname == "Nephtys hombergii")
+```
+
+## API-9: Spatial layers (named multi-route service)
+
+```{r}
+ob_list_rasters()
+
+biodiv <- ob_download_raster("bolam_et_al_2023_response_traits_model")
+library(terra)
+plot(biodiv)
+
+# Legend/colour-code metadata - returns CSV, not JSON
+legend <- ob_download_raster_metadata()
+```
+
+## API-10: Marine Aggregate PIZ/SIZ polygons (named multi-route service)
+
+```{r}
+areas <- ob_aggregate_areas()   # one row per area; pass values exactly as returned
+
+library(sf)
+zones <- ob_piz_siz(area_number = "106/3")
+zones$piz
+zones$siz
+
+# Or individually:
+ob_piz(area_number = c("106/3", "107"))
+ob_siz(area_number = "106/3")
+```
+
+## Worked example: assigning samples to impact zones
+
+```{r}
+comm_sf <- comm |>
+  st_as_sf(coords = c("longitude_dd_wgs84", "latitude_dd_wgs84"), crs = 4326)
+
+st_join(comm_sf, zones$piz, join = st_within)
+```
+
+## Tuning timeouts and retries
+
+```{r}
+options(onebenthicr.timeout = 300, onebenthicr.retries = 3)
+```
+
+This only affects how long *this R session* waits for a response - it
+cannot override an upstream gateway timeout (see API-1 above).
+
+## Switching to the development server
+
+```{r}
+ob_set_server("development")
+# ... test calls against unreleased endpoints ...
+ob_set_server("production")
+```
