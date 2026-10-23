@@ -1,4 +1,4 @@
-# onebenthicr
+# OneBenthicR
 
 An R package providing idiomatic wrappers around the **OneBenthicAPI**
 endpoints published on the [OneBenthic Portal](https://rconnect.cefas.co.uk/onebenthic_portal/)
@@ -11,8 +11,8 @@ requests.
 
 ```r
 # install.packages("remotes")
-remotes::install_local("path/to/onebenthicr", force = TRUE)   # from this folder, or
-remotes::install_github("CefasRepRes/onebenthicr")  # once pushed to GitHub
+remotes::install_local("path/to/OneBenthicR", force = TRUE)   # from this folder, or
+remotes::install_github("CefasRepRes/OneBenthicR")  # once pushed to GitHub
 ```
 
 `force = TRUE` ensures the selected local source is installed. Restart your
@@ -23,7 +23,7 @@ in RStudio).
 ## Covered endpoints
 
 Individually checking each endpoint's live Swagger docs revealed **four
-distinct URL conventions** - see `?onebenthicr` for full details of
+distinct URL conventions** - see `?OneBenthicR` for full details of
 Patterns A-D referenced below. All ten endpoints are now confirmed.
 
 | # | Function(s) | Pattern |
@@ -47,7 +47,7 @@ endpoint's Swagger documentation.
 Examples are in API order (API-1 to API-10).
 
 ```r
-library(onebenthicr)
+library(OneBenthicR)
 
 # API-1: Community data (has an unfiltered mode - see bulk section below)
 comm <- ob_community_data(year = 2000:2005, sieve_size = 1)
@@ -144,4 +144,4 @@ st_join(comm_sf, zones$piz, join = st_within)
 Package scaffolding follows standard `usethis`/`roxygen2` conventions
 (`R/`, `man/`, `tests/testthat/`, `vignettes/`). HTTP requests are built
 with `httr2`. See `NEWS.md` for the full change history and
-`?onebenthicr` for the per-endpoint reference. The GitHub URLs in `DESCRIPTION` should match the release repository.
+`?OneBenthicR` for the per-endpoint reference. The GitHub URLs in `DESCRIPTION` should match the release repository.
