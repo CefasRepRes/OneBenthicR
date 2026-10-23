@@ -1,8 +1,8 @@
 ---
-title: "Getting started with onebenthicr"
+title: "Getting started with OneBenthicR"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started with onebenthicr}
+  %\VignetteIndexEntry{Getting started with OneBenthicR}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,15 +17,15 @@ knitr::opts_chunk$set(
 
 ## Overview
 
-`onebenthicr` wraps the OneBenthicAPI endpoints published on the
+`OneBenthicR` wraps the OneBenthicAPI endpoints published on the
 [OneBenthic Portal](https://rconnect.cefas.co.uk/onebenthic_portal/) API
 tab. Each endpoint's URL structure and parameters have been verified
 against its live Swagger documentation, revealing **four distinct
-conventions** in use across the suite - see `?onebenthicr` for the full
+conventions** in use across the suite - see `?OneBenthicR` for the full
 breakdown. This vignette walks through each endpoint in API order.
 
 ```{r setup}
-library(onebenthicr)
+library(OneBenthicR)
 library(dplyr)
 ```
 
@@ -169,7 +169,7 @@ st_join(comm_sf, zones$piz, join = st_within)
 ## Tuning timeouts and retries
 
 ```{r}
-options(onebenthicr.timeout = 300, onebenthicr.retries = 3)
+options(OneBenthicR.timeout = 300, OneBenthicR.retries = 3)
 ```
 
 This only affects how long *this R session* waits for a response - it
