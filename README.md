@@ -117,13 +117,6 @@ sed_all <- ob_sediment_data_bulk()
 Progress is shown as chunks complete, and any chunk that still fails is
 skipped with a warning rather than aborting the whole pull.
 
-## Switching server
-
-```r
-ob_set_server("development")
-# ... requests ...
-ob_set_server("production")
-```
 
 ## Worked example: assigning samples to spatial zones
 
