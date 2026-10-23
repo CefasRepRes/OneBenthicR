@@ -1,4 +1,4 @@
-# onebenthicr 0.1.0
+# OneBenthicR 0.1.0
 
 ## Initial release
 
