@@ -132,9 +132,8 @@ zones <- ob_piz_siz(area_number = "106/3")
 st_join(comm_sf, zones$piz, join = st_within)
 ```
 
-## Development notes
+## Licence
 
-Package scaffolding follows standard `usethis`/`roxygen2` conventions
-(`R/`, `man/`, `tests/testthat/`, `vignettes/`). HTTP requests are built
-with `httr2`. See `NEWS.md` for the full change history and
-`?OneBenthicR` for the per-endpoint reference. The GitHub URLs in `DESCRIPTION` should match the release repository.
+OneBenthicR software is © Crown copyright 2026 and is licensed under the Open Government Licence v3.0.
+
+Data licensing: Data accessed through OneBenthicR are not necessarily covered by the software licence. Individual datasets may be subject to separate licensing and attribution requirements, including the Open Government Licence, Creative Commons licences, or other terms specified by the original data provider. Users should consult the licensing information associated with each dataset.
