@@ -11,8 +11,7 @@ requests.
 
 ```r
 # install.packages("remotes")
-remotes::install_local("path/to/OneBenthicR", force = TRUE)   # from this folder, or
-remotes::install_github("CefasRepRes/OneBenthicR")  # once pushed to GitHub
+remotes::install_github("CefasRepRes/OneBenthicR")
 ```
 
 `force = TRUE` ensures the selected local source is installed. Restart your
