@@ -52,6 +52,7 @@
     cli::cli_warn("No data returned for any chunk across {min(years)}-{max(years)}.")
     return(tibble::tibble())
   }
-  out <- do.call(rbind, keep)
+
+  out <- dplyr::bind_rows(keep)
   tibble::as_tibble(out)
 }
