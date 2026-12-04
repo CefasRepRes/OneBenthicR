@@ -2,8 +2,6 @@
 
 © Crown copyright 2026
 
-<<<<<<< HEAD
-
 Copyright (c) 2026 Centre for Environment, Fisheries and Aquaculture
 Science (Cefas)
 =======
@@ -32,4 +30,4 @@ Users are responsible for complying with the licence and attribution
 requirements associated with each dataset. Where available,
 OneBenthicR provides information on the source and applicable licence
 of the data.
->>>>>>> bf810b56b85c90e0299559ef5713b156f57e4844
+
