@@ -1,11 +1,24 @@
 # OneBenthicR
 
-An R package providing idiomatic wrappers around the **OneBenthicAPI**
-endpoints published on the [OneBenthic Portal](https://rconnect.cefas.co.uk/onebenthic_portal/)
-API tab, so you can pull benthic macrofaunal, sediment, traits, non-native
-species and spatial-model data directly into R without hand-building HTTP
-requests.
+**OneBenthicR** is an R package providing an interface to the OneBenthic data platform developed
+at Cefas. OneBenthic brings together marine benthic data from government, industry
+and academic surveys, standardising sampling information and harmonising taxonomy
+to support analysis across surveys. The platform principally covers the UK
+continental shelf and adjacent north-west European seas, with its grab/core
+macrofaunal and sediment component currently the most developed.
 
+OneBenthicR wraps the public **OneBenthic API** endpoints, allowing users to retrieve
+benthic datasets, data formatted for use with OneBenthic analytical tools,
+and derived spatial products and layers directly into R without constructing
+HTTP requests themselves. These include macrofaunal, sediment, biological-traits
+and non-native species data; data used by the Faunal Cluster ID and sediment
+M-test tools; modelled spatial layers; and marine aggregate PIZ/SIZ polygons.
+
+The package is intended for users who want to incorporate OneBenthic
+data and products into reproducible R workflows. Interactive access to
+OneBenthic data, products and analytical tools, together with information on
+the available APIs, is provided through the
+[OneBenthic Portal](https://rconnect.cefas.co.uk/onebenthic_portal/).
 
 ## Installation
 
