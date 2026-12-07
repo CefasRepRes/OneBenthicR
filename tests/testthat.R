@@ -1,4 +1,4 @@
 library(testthat)
-library(onebenthicr)
+library(OneBenthicR)
 
-test_check("onebenthicr")
+test_check("OneBenthicR")
