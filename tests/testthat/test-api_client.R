@@ -1,15 +1,15 @@
 test_that("ob_set_server updates the base URL option", {
-  old_base <- getOption("onebenthicr.base_url")
-  on.exit(options(onebenthicr.base_url = old_base), add = TRUE)
+  old_base <- getOption("OneBenthicR.base_url")
+  on.exit(options(OneBenthicR.base_url = old_base), add = TRUE)
 
   ob_set_server("development")
-  expect_identical(getOption("onebenthicr.base_url"), "https://rconnectdev.corp.cefas.co.uk")
+  expect_identical(getOption("OneBenthicR.base_url"), "https://rconnectdev.corp.cefas.co.uk")
 
   ob_set_server("production")
-  expect_identical(getOption("onebenthicr.base_url"), "https://rconnect.cefas.co.uk")
+  expect_identical(getOption("OneBenthicR.base_url"), "https://rconnect.cefas.co.uk")
 
   ob_set_server(url = "https://example.org/")
-  expect_identical(getOption("onebenthicr.base_url"), "https://example.org")
+  expect_identical(getOption("OneBenthicR.base_url"), "https://example.org")
 })
 
 test_that("ob_docs_url builds the expected Swagger URL without browsing", {

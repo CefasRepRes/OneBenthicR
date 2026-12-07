@@ -5,7 +5,7 @@ test_that(".ob_fetch_chunked splits years into the requested chunk size", {
     tibble::tibble(year_min = min(year), year_max = max(year), n = length(year))
   }
 
-  out <- onebenthicr:::.ob_fetch_chunked(
+  out <- OneBenthicR:::.ob_fetch_chunked(
     fetch_fn = fake_fetch,
     years = 2000:2009,
     chunk_size = 3,
@@ -25,7 +25,7 @@ test_that(".ob_fetch_chunked skips failing chunks with a warning and keeps the r
   }
 
   expect_warning(
-    out <- onebenthicr:::.ob_fetch_chunked(
+    out <- OneBenthicR:::.ob_fetch_chunked(
       fetch_fn = fake_fetch,
       years = 2000:2002,
       chunk_size = 1,
@@ -41,7 +41,7 @@ test_that(".ob_fetch_chunked returns an empty tibble with a warning if everythin
   fake_fetch <- function(year, ..., timeout) stop("always fails")
 
   expect_warning(
-    out <- onebenthicr:::.ob_fetch_chunked(
+    out <- OneBenthicR:::.ob_fetch_chunked(
       fetch_fn = fake_fetch,
       years = 2000:2001,
       chunk_size = 1,
@@ -54,13 +54,13 @@ test_that(".ob_fetch_chunked returns an empty tibble with a warning if everythin
 
 test_that(".ob_listing_to_tibble unwraps a named-list JSON response to one row per item", {
   wrapped <- list(areas = c("106/1", "106/2", "127 (current: 2.6 km SIZ)"))
-  out <- onebenthicr:::.ob_listing_to_tibble(wrapped, "area_number")
+  out <- OneBenthicR:::.ob_listing_to_tibble(wrapped, "area_number")
   expect_s3_class(out, "tbl_df")
   expect_identical(names(out), "area_number")
   expect_identical(nrow(out), 3L)
   expect_identical(out$area_number[3], "127 (current: 2.6 km SIZ)")
 
   # bare array and data.frame inputs also give one row per item
-  expect_identical(nrow(onebenthicr:::.ob_listing_to_tibble(c("a", "b"), "x")), 2L)
-  expect_identical(nrow(onebenthicr:::.ob_listing_to_tibble(data.frame(v = c("a", "b", "c")), "x")), 3L)
+  expect_identical(nrow(OneBenthicR:::.ob_listing_to_tibble(c("a", "b"), "x")), 2L)
+  expect_identical(nrow(OneBenthicR:::.ob_listing_to_tibble(data.frame(v = c("a", "b", "c")), "x")), 3L)
 })

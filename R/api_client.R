@@ -28,13 +28,13 @@ ob_set_server <- function(server = c("production", "development"), url = NULL) {
       development = "https://rconnectdev.corp.cefas.co.uk"
     )
   }
-  options(onebenthicr.base_url = base)
+  options(OneBenthicR.base_url = base)
   cli::cli_alert_success("OneBenthic base URL set to {.url {base}}")
   invisible(base)
 }
 
 .ob_base_url <- function() {
-  getOption("onebenthicr.base_url", "https://rconnect.cefas.co.uk")
+  getOption("OneBenthicR.base_url", "https://rconnect.cefas.co.uk")
 }
 
 #' Reference table of documented OneBenthicAPI endpoints

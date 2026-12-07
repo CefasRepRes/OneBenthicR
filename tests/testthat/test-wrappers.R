@@ -71,8 +71,8 @@ test_that("API-10 functions exist with area_number required and correctly mapped
   expect_error(ob_siz(), "required")
   expect_error(ob_piz_siz(), "required")
 
-  expect_identical(onebenthicr:::.ob_area_query(c("106/3", "107", "110/2")), "106/3,107,110/2")
-  expect_identical(onebenthicr:::.ob_area_query("106/3"), "106/3")
+  expect_identical(OneBenthicR:::.ob_area_query(c("106/3", "107", "110/2")), "106/3,107,110/2")
+  expect_identical(OneBenthicR:::.ob_area_query("106/3"), "106/3")
 })
 
 test_that("bulk wrappers exist with sensible defaults", {
