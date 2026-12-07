@@ -25,7 +25,7 @@ Description: Provides an idiomatic R interface to the OneBenthicAPI suite
     raster (GeoTIFF) responses into standard R objects. Chunked
     bulk-retrieval helpers are provided for endpoints where an unfiltered
     pull can exceed upstream gateway timeouts.
-License: GPL (>= 3)
+License: OGL-UK-3.0
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
