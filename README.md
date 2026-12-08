@@ -143,6 +143,11 @@ zones <- ob_piz_siz(area_number = "106/3")
 
 st_join(comm_sf, zones$piz, join = st_within)
 ```
+## Acknowledgements
+
+## Acknowledgements
+
+OneBenthicR was inspired by the earlier [onebenthic](https://github.com/ConnorPeach/onebenthic) package, developed by Connor Peach as part of his PhD research, which also used the OneBenthic APIs. We are grateful for his work in showing what an R interface to OneBenthic could offer.
 
 ## Licence
 
