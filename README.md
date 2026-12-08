@@ -95,6 +95,7 @@ dplyr::filter(traits, validname == "Nephtys hombergii")
 ob_list_rasters()
 biodiv <- ob_download_raster("bolam_et_al_2023_response_traits_model")
 legend <- ob_download_raster_metadata()  # CSV legend/colour codes
+terra::plot(biodiv)
 
 # API-10: Marine aggregate PIZ/SIZ polygons
 areas <- ob_aggregate_areas()   # one row per area; pass values exactly as returned
@@ -143,7 +144,6 @@ zones <- ob_piz_siz(area_number = "106/3")
 
 st_join(comm_sf, zones$piz, join = st_within)
 ```
-## Acknowledgements
 
 ## Acknowledgements
 
